@@ -1,0 +1,2 @@
+# unitree-robot-reinforcement-learning-lab
+这里存放了本人对于宇数机器人在mujoco环境下的强化学习开发学习实验代码 目前还在对go2轮腿狗式机器人进行强化学习开发
