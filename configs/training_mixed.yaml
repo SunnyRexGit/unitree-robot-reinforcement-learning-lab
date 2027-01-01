@@ -1,0 +1,8 @@
+schema_version: 1
+task: exp008_mixed_stairs
+initial_checkpoint: weights/stairs
+total_timesteps: 1000000
+checkpoint_interval: 40000
+retention_interval: 200000
+workers: {stairs: 6, flat: 1, slope: 1}
+rollout_size: 4096

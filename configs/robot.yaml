@@ -1,0 +1,42 @@
+schema_version: 1
+status: standing_baseline
+robot_name: go2
+model: assets/robots/go2/go2.xml
+base_body: base_link
+reference_keyframe: home
+# DDS motor / actuator order. Map qpos by name.
+joint_order:
+  - FR_hip_joint
+  - FR_thigh_joint
+  - FR_calf_joint
+  - FL_hip_joint
+  - FL_thigh_joint
+  - FL_calf_joint
+  - RR_hip_joint
+  - RR_thigh_joint
+  - RR_calf_joint
+  - RL_hip_joint
+  - RL_thigh_joint
+  - RL_calf_joint
+actuator_order:
+  - FR_hip
+  - FR_thigh
+  - FR_calf
+  - FL_hip
+  - FL_thigh
+  - FL_calf
+  - RR_hip
+  - RR_thigh
+  - RR_calf
+  - RL_hip
+  - RL_thigh
+  - RL_calf
+control:
+  action_mode: joint_position_offset
+  simulator_input: torque
+  # Motor order: FR, FL, RR, RL. Official home pose, radians.
+  nominal_joint_positions: [0.0, 0.9, -1.8, 0.0, 0.9, -1.8, 0.0, 0.9, -1.8, 0.0, 0.9, -1.8]
+  action_scale: 0.25  # radians per normalized action; zero action is the nominal pose.
+  kp: 50.0
+  kd: 3.5
+  limits_source: mjcf

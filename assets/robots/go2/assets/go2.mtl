@@ -1,0 +1,15 @@
+newmtl metal
+Ka .9 .95 .95
+Kd .9 .95 .95
+
+newmtl black
+Ka 0 0 0
+Kd 0 0 0
+
+newmtl white
+Ka 1 1 1
+Kd 1 1 1
+
+newmtl gray
+Ka 0.671705 0.692426 0.774270
+Kd 0.671705 0.692426 0.774270

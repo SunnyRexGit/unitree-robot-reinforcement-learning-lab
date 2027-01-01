@@ -1,0 +1,26 @@
+schema_version: 1
+task: exp010_gazebo
+initial_checkpoint: weights/route
+total_timesteps: 100000
+checkpoint_interval: 5000
+seed: 42
+# Probability per episode for full, ramp, stairs
+starts: [0.5, 0.25, 0.25]
+ppo:
+  device: cpu
+  n_steps: 1000
+  batch_size: 250
+  learning_rate: 0.00003
+  n_epochs: 5
+  gamma: 0.999
+  gae_lambda: 0.97
+  clip_range: 0.15
+  ent_coef: 0.005
+  target_kl: 0.015
+balance:
+  roll: -3.0
+  roll_rate: -0.3
+  unilateral: -2.0
+  grace_seconds: 0.16
+  recovery: 1.0
+  crest: 10.0

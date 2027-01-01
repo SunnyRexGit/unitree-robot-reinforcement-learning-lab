@@ -1,0 +1,17 @@
+{
+  "vx": 0.29115861721203823,
+  "speed_mae": 0.055823774225367946,
+  "match": 0.7865853658536586,
+  "exact": 0.4375896700143472,
+  "tilt_deg": 9.201625465354525,
+  "seconds": 13.94,
+  "failed": false,
+  "reasons": [],
+  "mean_abs_y_m": 0.2305161571544394,
+  "max_abs_y_m": 0.4009492220400566,
+  "mean_abs_yaw_deg": 24.547282433597733,
+  "success": true,
+  "timeout": false,
+  "best_height_m": 0.4991442649278473,
+  "height_reward": 14.974327947835423
+}

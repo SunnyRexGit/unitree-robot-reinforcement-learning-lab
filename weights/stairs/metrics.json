@@ -1,0 +1,35 @@
+{
+  "vx": 0.1354859618488649,
+  "speed_mae": 0.09618561078550107,
+  "match": 0.717032967032967,
+  "exact": 0.36126373626373626,
+  "tilt_deg": 17.98881465431875,
+  "seconds": 58.24,
+  "failed": true,
+  "reasons": [
+    "stalled"
+  ],
+  "mean_abs_y_m": 0.5120518934560786,
+  "max_abs_y_m": 0.8147628125052316,
+  "mean_abs_yaw_deg": 25.913721698167343,
+  "success": false,
+  "timeout": true,
+  "best_height_m": 2.3000000000000003,
+  "height_reward": 80.49999999999999,
+  "level": 3,
+  "rise_cm": 10,
+  "steps": 24,
+  "completed_steps": 23,
+  "rear_peak_lift_m": [
+    0.13421689364989797,
+    0.17763769770281043
+  ],
+  "rear_crossings": [
+    23,
+    20
+  ],
+  "rear_stable_treads": [
+    23,
+    23
+  ]
+}

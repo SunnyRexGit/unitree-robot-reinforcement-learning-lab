@@ -1,0 +1,3488 @@
+<sdf version="1.10">
+  <world name="go2_route">
+    <physics name="route" type="ignored">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin name="gz::sim::systems::Physics" filename="gz-sim-physics-system" />
+    <plugin name="gz::sim::systems::UserCommands" filename="gz-sim-user-commands-system" />
+    <plugin name="gz::sim::systems::SceneBroadcaster" filename="gz-sim-scene-broadcaster-system" />
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <direction>-0.3 0.4 -1</direction>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+    </light>
+    <scene>
+      <ambient>0.65 0.65 0.65 1</ambient>
+      <background>0.75 0.82 0.9 1</background>
+    </scene>
+    <model name="course">
+      <static>true</static>
+      <link name="terrain">
+        <collision name="floor">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>6 0 -0.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>70 50 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="floor_visual">
+          <pose>6 0 -0.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>70 50 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.22 0.31 0.4 1</diffuse>
+            <ambient>0.22 0.31 0.4 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_0">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.025 0 -0.03 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_0_visual">
+          <pose>2.025 0 -0.03 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_1">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.07519039828 0 -0.0298407273762 0 -0.00634665182543 0</pose>
+          <geometry>
+            <box>
+              <size>0.0500010070166 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_1_visual">
+          <pose>2.07519039828 0 -0.0298407273762 0 -0.00634665182543 0</pose>
+          <geometry>
+            <box>
+              <size>0.0500010070166 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_2">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.12538078888 0 -0.0293628967458 0 -0.0126933036509 0</pose>
+          <geometry>
+            <box>
+              <size>0.0500040282694 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_2_visual">
+          <pose>2.12538078888 0 -0.0293628967458 0 -0.0126933036509 0</pose>
+          <geometry>
+            <box>
+              <size>0.0500040282694 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_3">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.17557116415 0 -0.0285664698282 0 -0.0190399554763 0</pose>
+          <geometry>
+            <box>
+              <size>0.0500090643668 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_3_visual">
+          <pose>2.17557116415 0 -0.0285664698282 0 -0.0190399554763 0</pose>
+          <geometry>
+            <box>
+              <size>0.0500090643668 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_4">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.22576151642 0 -0.0274513828086 0 -0.0253866073017 0</pose>
+          <geometry>
+            <box>
+              <size>0.0500161163235 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_4_visual">
+          <pose>2.22576151642 0 -0.0274513828086 0 -0.0253866073017 0</pose>
+          <geometry>
+            <box>
+              <size>0.0500161163235 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_5">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.275951838 0 -0.0260175463174 0 -0.0317332591272 0</pose>
+          <geometry>
+            <box>
+              <size>0.0500251855607 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_5_visual">
+          <pose>2.275951838 0 -0.0260175463174 0 -0.0317332591272 0</pose>
+          <geometry>
+            <box>
+              <size>0.0500251855607 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_6">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.32614212125 0 -0.0242648454012 0 -0.0380799109526 0</pose>
+          <geometry>
+            <box>
+              <size>0.0500362739068 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_6_visual">
+          <pose>2.32614212125 0 -0.0242648454012 0 -0.0380799109526 0</pose>
+          <geometry>
+            <box>
+              <size>0.0500362739068 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_7">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.3763323585 0 -0.0221931394858 0 -0.044426562778 0</pose>
+          <geometry>
+            <box>
+              <size>0.0500493835984 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_7_visual">
+          <pose>2.3763323585 0 -0.0221931394858 0 -0.044426562778 0</pose>
+          <geometry>
+            <box>
+              <size>0.0500493835984 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_8">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.42652254208 0 -0.0198022623307 0 -0.0507732146035 0</pose>
+          <geometry>
+            <box>
+              <size>0.0500645172814 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_8_visual">
+          <pose>2.42652254208 0 -0.0198022623307 0 -0.0507732146035 0</pose>
+          <geometry>
+            <box>
+              <size>0.0500645172814 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_9">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.47671266433 0 -0.0170920219753 0 -0.0571198664289 0</pose>
+          <geometry>
+            <box>
+              <size>0.050081678012 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_9_visual">
+          <pose>2.47671266433 0 -0.0170920219753 0 -0.0571198664289 0</pose>
+          <geometry>
+            <box>
+              <size>0.050081678012 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_10">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.52690271759 0 -0.0140622006765 0 -0.0634665182543 0</pose>
+          <geometry>
+            <box>
+              <size>0.0501008692589 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_10_visual">
+          <pose>2.52690271759 0 -0.0140622006765 0 -0.0634665182543 0</pose>
+          <geometry>
+            <box>
+              <size>0.0501008692589 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_11">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.57709269421 0 -0.0107125548383 0 -0.0698131700798 0</pose>
+          <geometry>
+            <box>
+              <size>0.0501220949041 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_11_visual">
+          <pose>2.57709269421 0 -0.0107125548383 0 -0.0698131700798 0</pose>
+          <geometry>
+            <box>
+              <size>0.0501220949041 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_12">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.62728258654 0 -0.00704281493241 0 -0.0761598219052 0</pose>
+          <geometry>
+            <box>
+              <size>0.0501453592456 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_12_visual">
+          <pose>2.62728258654 0 -0.00704281493241 0 -0.0761598219052 0</pose>
+          <geometry>
+            <box>
+              <size>0.0501453592456 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_13">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.67747238693 0 -0.00305268541096 0 -0.0825064737306 0</pose>
+          <geometry>
+            <box>
+              <size>0.0501706669991 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_13_visual">
+          <pose>2.67747238693 0 -0.00305268541096 0 -0.0825064737306 0</pose>
+          <geometry>
+            <box>
+              <size>0.0501706669991 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_14">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.72766208773 0 0.00125815538993 0 -0.0888531255561 0</pose>
+          <geometry>
+            <box>
+              <size>0.0501980233007 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_14_visual">
+          <pose>2.72766208773 0 0.00125815538993 0 -0.0888531255561 0</pose>
+          <geometry>
+            <box>
+              <size>0.0501980233007 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_15">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.7778516813 0 0.005890055355 0 -0.0951997773815 0</pose>
+          <geometry>
+            <box>
+              <size>0.0502274337088 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_15_visual">
+          <pose>2.7778516813 0 0.005890055355 0 -0.0951997773815 0</pose>
+          <geometry>
+            <box>
+              <size>0.0502274337088 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_16">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.82804116 0 0.0108433887034 0 -0.101546429207 0</pose>
+          <geometry>
+            <box>
+              <size>0.0502589042076 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_16_visual">
+          <pose>2.82804116 0 0.0108433887034 0 -0.101546429207 0</pose>
+          <geometry>
+            <box>
+              <size>0.0502589042076 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_17">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.87823051621 0 0.0161185561111 0 -0.107893081032 0</pose>
+          <geometry>
+            <box>
+              <size>0.0502924412098 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_17_visual">
+          <pose>2.87823051621 0 0.0161185561111 0 -0.107893081032 0</pose>
+          <geometry>
+            <box>
+              <size>0.0502924412098 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_18">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.9284197423 0 0.0217159848422 0 -0.114239732858 0</pose>
+          <geometry>
+            <box>
+              <size>0.0503280515595 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_18_visual">
+          <pose>2.9284197423 0 0.0217159848422 0 -0.114239732858 0</pose>
+          <geometry>
+            <box>
+              <size>0.0503280515595 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_19">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>2.97860883063 0 0.0276361288892 0 -0.120586384683 0</pose>
+          <geometry>
+            <box>
+              <size>0.0503657425361 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_19_visual">
+          <pose>2.97860883063 0 0.0276361288892 0 -0.120586384683 0</pose>
+          <geometry>
+            <box>
+              <size>0.0503657425361 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_20">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.02879777361 0 0.0338794691225 0 -0.126933036509 0</pose>
+          <geometry>
+            <box>
+              <size>0.0504055218577 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_20_visual">
+          <pose>3.02879777361 0 0.0338794691225 0 -0.126933036509 0</pose>
+          <geometry>
+            <box>
+              <size>0.0504055218577 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_21">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.07898656361 0 0.0404465134487 0 -0.133279688334 0</pose>
+          <geometry>
+            <box>
+              <size>0.0504473976852 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_21_visual">
+          <pose>3.07898656361 0 0.0404465134487 0 -0.133279688334 0</pose>
+          <geometry>
+            <box>
+              <size>0.0504473976852 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_22">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.12917519303 0 0.0473377969784 0 -0.13962634016 0</pose>
+          <geometry>
+            <box>
+              <size>0.0504913786259 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_22_visual">
+          <pose>3.12917519303 0 0.0473377969784 0 -0.13962634016 0</pose>
+          <geometry>
+            <box>
+              <size>0.0504913786259 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_23">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.17936365427 0 0.0545538822039 0 -0.145972991985 0</pose>
+          <geometry>
+            <box>
+              <size>0.0505374737387 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_23_visual">
+          <pose>3.17936365427 0 0.0545538822039 0 -0.145972991985 0</pose>
+          <geometry>
+            <box>
+              <size>0.0505374737387 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_24">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.22955193975 0 0.0620953591855 0 -0.15231964381 0</pose>
+          <geometry>
+            <box>
+              <size>0.0505856925378 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_24_visual">
+          <pose>3.22955193975 0 0.0620953591855 0 -0.15231964381 0</pose>
+          <geometry>
+            <box>
+              <size>0.0505856925378 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_25">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.27974004188 0 0.0699628457482 0 -0.158666295636 0</pose>
+          <geometry>
+            <box>
+              <size>0.0506360449982 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_25_visual">
+          <pose>3.27974004188 0 0.0699628457482 0 -0.158666295636 0</pose>
+          <geometry>
+            <box>
+              <size>0.0506360449982 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_26">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.32992795308 0 0.078156987688 0 -0.165012947461 0</pose>
+          <geometry>
+            <box>
+              <size>0.0506885415605 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_26_visual">
+          <pose>3.32992795308 0 0.078156987688 0 -0.165012947461 0</pose>
+          <geometry>
+            <box>
+              <size>0.0506885415605 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_27">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.38011566578 0 0.0866784589882 0 -0.171359599287 0</pose>
+          <geometry>
+            <box>
+              <size>0.0507431931363 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_27_visual">
+          <pose>3.38011566578 0 0.0866784589882 0 -0.171359599287 0</pose>
+          <geometry>
+            <box>
+              <size>0.0507431931363 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_28">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.43030317242 0 0.0955279620454 0 -0.177706251112 0</pose>
+          <geometry>
+            <box>
+              <size>0.0508000111138 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_28_visual">
+          <pose>3.43030317242 0 0.0955279620454 0 -0.177706251112 0</pose>
+          <geometry>
+            <box>
+              <size>0.0508000111138 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_29">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.48049046545 0 0.104706227907 0 -0.184052902938 0</pose>
+          <geometry>
+            <box>
+              <size>0.0508590073638 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_29_visual">
+          <pose>3.48049046545 0 0.104706227907 0 -0.184052902938 0</pose>
+          <geometry>
+            <box>
+              <size>0.0508590073638 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_30">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.53067753733 0 0.114214016516 0 -0.190399554763 0</pose>
+          <geometry>
+            <box>
+              <size>0.0509201942457 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_30_visual">
+          <pose>3.53067753733 0 0.114214016516 0 -0.190399554763 0</pose>
+          <geometry>
+            <box>
+              <size>0.0509201942457 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_31">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.58086438052 0 0.124052116973 0 -0.196746206588 0</pose>
+          <geometry>
+            <box>
+              <size>0.0509835846139 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_31_visual">
+          <pose>3.58086438052 0 0.124052116973 0 -0.196746206588 0</pose>
+          <geometry>
+            <box>
+              <size>0.0509835846139 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_32">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.63105098749 0 0.134221347801 0 -0.203092858414 0</pose>
+          <geometry>
+            <box>
+              <size>0.0510491918247 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_32_visual">
+          <pose>3.63105098749 0 0.134221347801 0 -0.203092858414 0</pose>
+          <geometry>
+            <box>
+              <size>0.0510491918247 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_33">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.68123735072 0 0.144722557225 0 -0.209439510239 0</pose>
+          <geometry>
+            <box>
+              <size>0.0511170297433 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_33_visual">
+          <pose>3.68123735072 0 0.144722557225 0 -0.209439510239 0</pose>
+          <geometry>
+            <box>
+              <size>0.0511170297433 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_34">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.73142346272 0 0.155556623466 0 -0.215786162065 0</pose>
+          <geometry>
+            <box>
+              <size>0.0511871127507 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_34_visual">
+          <pose>3.73142346272 0 0.155556623466 0 -0.215786162065 0</pose>
+          <geometry>
+            <box>
+              <size>0.0511871127507 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_35">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.78160931598 0 0.166724455039 0 -0.22213281389 0</pose>
+          <geometry>
+            <box>
+              <size>0.051259455752 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_35_visual">
+          <pose>3.78160931598 0 0.166724455039 0 -0.22213281389 0</pose>
+          <geometry>
+            <box>
+              <size>0.051259455752 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_36">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.83179490302 0 0.178226991072 0 -0.228479465716 0</pose>
+          <geometry>
+            <box>
+              <size>0.0513340741836 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_36_visual">
+          <pose>3.83179490302 0 0.178226991072 0 -0.228479465716 0</pose>
+          <geometry>
+            <box>
+              <size>0.0513340741836 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_37">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.88198021636 0 0.190065201626 0 -0.234826117541 0</pose>
+          <geometry>
+            <box>
+              <size>0.0514109840219 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_37_visual">
+          <pose>3.88198021636 0 0.190065201626 0 -0.234826117541 0</pose>
+          <geometry>
+            <box>
+              <size>0.0514109840219 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_38">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.93216524854 0 0.202240088036 0 -0.241172769366 0</pose>
+          <geometry>
+            <box>
+              <size>0.051490201792 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_38_visual">
+          <pose>3.93216524854 0 0.202240088036 0 -0.241172769366 0</pose>
+          <geometry>
+            <box>
+              <size>0.051490201792 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_39">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>3.98234999211 0 0.214752683264 0 -0.247519421192 0</pose>
+          <geometry>
+            <box>
+              <size>0.0515717445758 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_39_visual">
+          <pose>3.98234999211 0 0.214752683264 0 -0.247519421192 0</pose>
+          <geometry>
+            <box>
+              <size>0.0515717445758 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_40">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>4.03253443962 0 0.227604052255 0 -0.253866073017 0</pose>
+          <geometry>
+            <box>
+              <size>0.0516556300224 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_40_visual">
+          <pose>4.03253443962 0 0.227604052255 0 -0.253866073017 0</pose>
+          <geometry>
+            <box>
+              <size>0.0516556300224 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_41">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>4.08271858364 0 0.240795292322 0 -0.260212724843 0</pose>
+          <geometry>
+            <box>
+              <size>0.0517418763568 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_41_visual">
+          <pose>4.08271858364 0 0.240795292322 0 -0.260212724843 0</pose>
+          <geometry>
+            <box>
+              <size>0.0517418763568 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_42">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>4.13290241675 0 0.254327533525 0 -0.266559376668 0</pose>
+          <geometry>
+            <box>
+              <size>0.0518305023902 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_42_visual">
+          <pose>4.13290241675 0 0.254327533525 0 -0.266559376668 0</pose>
+          <geometry>
+            <box>
+              <size>0.0518305023902 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_43">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>4.18308593156 0 0.268201939083 0 -0.272906028494 0</pose>
+          <geometry>
+            <box>
+              <size>0.0519215275306 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_43_visual">
+          <pose>4.18308593156 0 0.268201939083 0 -0.272906028494 0</pose>
+          <geometry>
+            <box>
+              <size>0.0519215275306 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_44">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>4.23326912067 0 0.282419705785 0 -0.279252680319 0</pose>
+          <geometry>
+            <box>
+              <size>0.0520149717931 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_44_visual">
+          <pose>4.23326912067 0 0.282419705785 0 -0.279252680319 0</pose>
+          <geometry>
+            <box>
+              <size>0.0520149717931 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_45">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>4.28345197671 0 0.296982064422 0 -0.285599332145 0</pose>
+          <geometry>
+            <box>
+              <size>0.0521108558113 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_45_visual">
+          <pose>4.28345197671 0 0.296982064422 0 -0.285599332145 0</pose>
+          <geometry>
+            <box>
+              <size>0.0521108558113 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_46">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>4.33363449229 0 0.311890280234 0 -0.29194598397 0</pose>
+          <geometry>
+            <box>
+              <size>0.052209200849 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_46_visual">
+          <pose>4.33363449229 0 0.311890280234 0 -0.29194598397 0</pose>
+          <geometry>
+            <box>
+              <size>0.052209200849 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_47">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>4.38381666008 0 0.327145653367 0 -0.298292635795 0</pose>
+          <geometry>
+            <box>
+              <size>0.0523100288117 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_47_visual">
+          <pose>4.38381666008 0 0.327145653367 0 -0.298292635795 0</pose>
+          <geometry>
+            <box>
+              <size>0.0523100288117 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_48">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>4.43399847274 0 0.342749519351 0 -0.304639287621 0</pose>
+          <geometry>
+            <box>
+              <size>0.0524133622596 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_48_visual">
+          <pose>4.43399847274 0 0.342749519351 0 -0.304639287621 0</pose>
+          <geometry>
+            <box>
+              <size>0.0524133622596 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_49">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>4.48417992294 0 0.358703249591 0 -0.310985939446 0</pose>
+          <geometry>
+            <box>
+              <size>0.0525192244202 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_49_visual">
+          <pose>4.48417992294 0 0.358703249591 0 -0.310985939446 0</pose>
+          <geometry>
+            <box>
+              <size>0.0525192244202 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_50">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>4.53436100337 0 0.375008251872 0 -0.317332591272 0</pose>
+          <geometry>
+            <box>
+              <size>0.0526276392013 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_50_visual">
+          <pose>4.53436100337 0 0.375008251872 0 -0.317332591272 0</pose>
+          <geometry>
+            <box>
+              <size>0.0526276392013 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_51">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>4.58454170674 0 0.391665970884 0 -0.323679243097 0</pose>
+          <geometry>
+            <box>
+              <size>0.0527386312054 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_51_visual">
+          <pose>4.58454170674 0 0.391665970884 0 -0.323679243097 0</pose>
+          <geometry>
+            <box>
+              <size>0.0527386312054 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_52">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>4.63472202578 0 0.408677888761 0 -0.330025894923 0</pose>
+          <geometry>
+            <box>
+              <size>0.0528522257439 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_52_visual">
+          <pose>4.63472202578 0 0.408677888761 0 -0.330025894923 0</pose>
+          <geometry>
+            <box>
+              <size>0.0528522257439 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_53">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>4.68490195321 0 0.426045525642 0 -0.336372546748 0</pose>
+          <geometry>
+            <box>
+              <size>0.0529684488515 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_53_visual">
+          <pose>4.68490195321 0 0.426045525642 0 -0.336372546748 0</pose>
+          <geometry>
+            <box>
+              <size>0.0529684488515 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_54">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>4.7350814818 0 0.443770440242 0 -0.342719198573 0</pose>
+          <geometry>
+            <box>
+              <size>0.0530873273019 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_54_visual">
+          <pose>4.7350814818 0 0.443770440242 0 -0.342719198573 0</pose>
+          <geometry>
+            <box>
+              <size>0.0530873273019 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="ramp_55">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>4.7852606043 0 0.461854230448 0 -0.349065850399 0</pose>
+          <geometry>
+            <box>
+              <size>0.0532088886238 4.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ramp_55_visual">
+          <pose>4.7852606043 0 0.461854230448 0 -0.349065850399 0</pose>
+          <geometry>
+            <box>
+              <size>0.0532088886238 4.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.52 0.64 0.73 1</diffuse>
+            <ambient>0.52 0.64 0.73 1</ambient>
+          </material>
+        </visual>
+        <collision name="landing">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>9.85 0 0.249572132464 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>10.1 4.8 0.499144264928</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="landing_visual">
+          <pose>9.85 0 0.249572132464 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>10.1 4.8 0.499144264928</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.56 0.68 0.76 1</diffuse>
+            <ambient>0.56 0.68 0.76 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_1">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>10.45 0 0.549144264928 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.9 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_1_visual">
+          <pose>10.45 0 0.549144264928 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.9 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.46 0.60 0.71 1</diffuse>
+            <ambient>0.46 0.60 0.71 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_2">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>10.6 0 0.649144264928 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.6 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_2_visual">
+          <pose>10.6 0 0.649144264928 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.6 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.62 0.75 0.84 1</diffuse>
+            <ambient>0.62 0.75 0.84 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_3">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>10.75 0 0.749144264928 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.3 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_3_visual">
+          <pose>10.75 0 0.749144264928 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8.3 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.46 0.60 0.71 1</diffuse>
+            <ambient>0.46 0.60 0.71 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_4">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>10.9 0 0.849144264928 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_4_visual">
+          <pose>10.9 0 0.849144264928 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.62 0.75 0.84 1</diffuse>
+            <ambient>0.62 0.75 0.84 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_5">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>11.05 0 0.949144264928 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.7 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_5_visual">
+          <pose>11.05 0 0.949144264928 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.7 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.46 0.60 0.71 1</diffuse>
+            <ambient>0.46 0.60 0.71 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_6">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>11.2 0 1.04914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.4 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_6_visual">
+          <pose>11.2 0 1.04914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.4 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.62 0.75 0.84 1</diffuse>
+            <ambient>0.62 0.75 0.84 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_7">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>11.35 0 1.14914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.1 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_7_visual">
+          <pose>11.35 0 1.14914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.1 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.46 0.60 0.71 1</diffuse>
+            <ambient>0.46 0.60 0.71 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_8">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>11.5 0 1.24914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_8_visual">
+          <pose>11.5 0 1.24914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.62 0.75 0.84 1</diffuse>
+            <ambient>0.62 0.75 0.84 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_9">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>11.65 0 1.34914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.5 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_9_visual">
+          <pose>11.65 0 1.34914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.5 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.46 0.60 0.71 1</diffuse>
+            <ambient>0.46 0.60 0.71 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_10">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>11.8 0 1.44914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.2 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_10_visual">
+          <pose>11.8 0 1.44914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.2 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.62 0.75 0.84 1</diffuse>
+            <ambient>0.62 0.75 0.84 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_11">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>11.95 0 1.54914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5.9 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_11_visual">
+          <pose>11.95 0 1.54914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5.9 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.46 0.60 0.71 1</diffuse>
+            <ambient>0.46 0.60 0.71 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_12">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>12.1 0 1.64914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5.6 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_12_visual">
+          <pose>12.1 0 1.64914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5.6 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.62 0.75 0.84 1</diffuse>
+            <ambient>0.62 0.75 0.84 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_13">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>12.25 0 1.74914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5.3 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_13_visual">
+          <pose>12.25 0 1.74914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5.3 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.46 0.60 0.71 1</diffuse>
+            <ambient>0.46 0.60 0.71 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_14">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>12.4 0 1.84914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_14_visual">
+          <pose>12.4 0 1.84914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.62 0.75 0.84 1</diffuse>
+            <ambient>0.62 0.75 0.84 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_15">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>12.55 0 1.94914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>4.7 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_15_visual">
+          <pose>12.55 0 1.94914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>4.7 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.46 0.60 0.71 1</diffuse>
+            <ambient>0.46 0.60 0.71 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_16">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>12.7 0 2.04914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>4.4 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_16_visual">
+          <pose>12.7 0 2.04914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>4.4 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.62 0.75 0.84 1</diffuse>
+            <ambient>0.62 0.75 0.84 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_17">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>12.85 0 2.14914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>4.1 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_17_visual">
+          <pose>12.85 0 2.14914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>4.1 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.46 0.60 0.71 1</diffuse>
+            <ambient>0.46 0.60 0.71 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_18">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>13 0 2.24914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.8 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_18_visual">
+          <pose>13 0 2.24914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.8 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.62 0.75 0.84 1</diffuse>
+            <ambient>0.62 0.75 0.84 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_19">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>13.15 0 2.34914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.5 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_19_visual">
+          <pose>13.15 0 2.34914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.5 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.46 0.60 0.71 1</diffuse>
+            <ambient>0.46 0.60 0.71 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_20">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>13.3 0 2.44914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.2 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_20_visual">
+          <pose>13.3 0 2.44914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.2 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.62 0.75 0.84 1</diffuse>
+            <ambient>0.62 0.75 0.84 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_21">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>13.45 0 2.54914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.9 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_21_visual">
+          <pose>13.45 0 2.54914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.9 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.46 0.60 0.71 1</diffuse>
+            <ambient>0.46 0.60 0.71 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_22">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>13.6 0 2.64914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.6 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_22_visual">
+          <pose>13.6 0 2.64914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.6 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.62 0.75 0.84 1</diffuse>
+            <ambient>0.62 0.75 0.84 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_23">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>13.75 0 2.74914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.3 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_23_visual">
+          <pose>13.75 0 2.74914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.3 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.46 0.60 0.71 1</diffuse>
+            <ambient>0.46 0.60 0.71 1</ambient>
+          </material>
+        </visual>
+        <collision name="step_24">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose>13.9 0 2.84914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2 4.8 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="step_24_visual">
+          <pose>13.9 0 2.84914426493 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2 4.8 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.62 0.75 0.84 1</diffuse>
+            <ambient>0.62 0.75 0.84 1</ambient>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="go2">
+      <pose>0 0 0.30 0 0 0</pose>
+      <link name="base_link">
+        <inertial>
+          <pose>0.021112 0 -0.005366 0 0 0</pose>
+          <mass>6.921</mass>
+          <inertia>
+            <ixx>0.02448001076845712</ixx>
+            <ixy>0.00012165981636169433</ixy>
+            <ixz>0.0014848088689877303</ixz>
+            <iyy>0.09807699118620111</iyy>
+            <iyz>-3.1200472825479954e-05</iyz>
+            <izz>0.1070001980453418</izz>
+          </inertia>
+        </inertial>
+        <visual name="v0">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/base_0.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0 0 0 1</diffuse>
+            <ambient>0 0 0 1</ambient>
+          </material>
+        </visual>
+        <visual name="v1">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/base_1.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0 0 0 1</diffuse>
+            <ambient>0 0 0 1</ambient>
+          </material>
+        </visual>
+        <visual name="v2">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/base_2.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0 0 0 1</diffuse>
+            <ambient>0 0 0 1</ambient>
+          </material>
+        </visual>
+        <visual name="v3">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/base_3.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>1 1 1 1</diffuse>
+            <ambient>1 1 1 1</ambient>
+          </material>
+        </visual>
+        <visual name="v4">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/base_4.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.671705 0.692426 0.774270 1</diffuse>
+            <ambient>0.671705 0.692426 0.774270 1</ambient>
+          </material>
+        </visual>
+        <collision name="c5">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <box>
+              <size>0.3762 0.0935 0.114</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="c6">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0.285 0 0.01 0 0 0 1</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.05</radius>
+              <length>0.09</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="c7">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0.293 0 -0.06 0 0 0 1</pose>
+          <geometry>
+            <sphere>
+              <radius>0.047</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+      <link name="FL_hip">
+        <pose relative_to="base_link">0.1934 0.0465 0 0 0.0 0</pose>
+        <inertial>
+          <pose>-0.0054 0.00194 -0.000105 0 0 0</pose>
+          <mass>0.678</mass>
+          <inertia>
+            <ixx>0.005479999841864893</ixx>
+            <ixy>-3.0100766962630206e-06</ixy>
+            <ixz>1.109948638849067e-06</ixz>
+            <iyy>0.0033840004917065924</iyy>
+            <iyz>-1.4200337819249845e-06</iyz>
+            <izz>0.0030959996664285156</izz>
+          </inertia>
+        </inertial>
+        <visual name="v0">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/hip_0.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>.9 .95 .95 1</diffuse>
+            <ambient>.9 .95 .95 1</ambient>
+          </material>
+        </visual>
+        <visual name="v1">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/hip_1.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.671705 0.692426 0.774270 1</diffuse>
+            <ambient>0.671705 0.692426 0.774270 1</ambient>
+          </material>
+        </visual>
+        <collision name="c2">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0 0.08 0 0.707106781187 0 0 0.707106781187</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.046</radius>
+              <length>0.04</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="FL_hip_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>FL_hip</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-1.0472</lower>
+            <upper>1.0472</upper>
+            <effort>23.7</effort>
+          </limit>
+          <dynamics>
+            <damping>0.1</damping>
+            <friction>0.2</friction>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="FL_thigh">
+        <pose relative_to="FL_hip">0 0.0955 0 0 0.9 0</pose>
+        <inertial>
+          <pose>-0.00374 -0.0223 -0.0327 0 0 0</pose>
+          <mass>1.152</mass>
+          <inertia>
+            <ixx>0.008340003381089965</ixx>
+            <ixy>8.719995117917732e-05</ixy>
+            <ixz>-0.0002890007165841476</ixz>
+            <iyy>0.010800003393104015</iyy>
+            <iyz>0.0008080003950198985</iyz>
+            <izz>0.003530000225806019</izz>
+          </inertia>
+        </inertial>
+        <visual name="v0">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/thigh_0.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>.9 .95 .95 1</diffuse>
+            <ambient>.9 .95 .95 1</ambient>
+          </material>
+        </visual>
+        <visual name="v1">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/thigh_1.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.671705 0.692426 0.774270 1</diffuse>
+            <ambient>0.671705 0.692426 0.774270 1</ambient>
+          </material>
+        </visual>
+        <collision name="c2">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0 0 -0.1065 0 0.707106781187 0 0.707106781187</pose>
+          <geometry>
+            <box>
+              <size>0.213 0.0245 0.034</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="FL_thigh_joint" type="revolute">
+        <parent>FL_hip</parent>
+        <child>FL_thigh</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-2.4708</lower>
+            <upper>2.5907</upper>
+            <effort>23.7</effort>
+          </limit>
+          <dynamics>
+            <damping>0.1</damping>
+            <friction>0.2</friction>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="FL_calf">
+        <pose relative_to="FL_thigh">0 0 -0.213 0 -1.8 0</pose>
+        <inertial>
+          <pose>0.00629595 -0.000622121 -0.141417 0 0 0</pose>
+          <mass>0.241352</mass>
+          <inertia>
+            <ixx>0.006463537488902655</ixx>
+            <ixy>2.1754499065181154e-07</ixy>
+            <ixz>5.966814216748571e-06</ixz>
+            <iyy>0.01148999288168115</iyy>
+            <iyz>1.2247868798511445e-05</iyz>
+            <izz>0.005053269329416195</izz>
+          </inertia>
+        </inertial>
+        <visual name="v0">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/calf_0.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.671705 0.692426 0.774270 1</diffuse>
+            <ambient>0.671705 0.692426 0.774270 1</ambient>
+          </material>
+        </visual>
+        <visual name="v1">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/calf_1.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0 0 0 1</diffuse>
+            <ambient>0 0 0 1</ambient>
+          </material>
+        </visual>
+        <collision name="c2">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0.008 0 -0.06 0 -0.10480695628 0 0.994492585148</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.12</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="c3">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0.02 0 -0.148 0 0.0249973879094 0 0.999687516476</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.011</radius>
+              <length>0.065</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="v4">
+          <pose rotation_format="quat_xyzw">0 0 -0.213 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/foot.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0 0 0 1</diffuse>
+            <ambient>0 0 0 1</ambient>
+          </material>
+        </visual>
+        <collision name="FL_foot">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">-0.002 0 -0.213 0 0 0 1</pose>
+          <geometry>
+            <sphere>
+              <radius>0.022</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="FL_calf_joint" type="revolute">
+        <parent>FL_thigh</parent>
+        <child>FL_calf</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-0.9227000000000001</lower>
+            <upper>0.9622400000000001</upper>
+            <effort>45.43</effort>
+          </limit>
+          <dynamics>
+            <damping>0.1</damping>
+            <friction>0.2</friction>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="FR_hip">
+        <pose relative_to="base_link">0.1934 -0.0465 0 0 0.0 0</pose>
+        <inertial>
+          <pose>-0.0054 -0.00194 -0.000105 0 0 0</pose>
+          <mass>0.678</mass>
+          <inertia>
+            <ixx>0.005479999841864893</ixx>
+            <ixy>3.010076696262996e-06</ixy>
+            <ixz>1.1099486388490804e-06</ixz>
+            <iyy>0.0033840004917065924</iyy>
+            <iyz>1.4200337819249845e-06</iyz>
+            <izz>0.0030959996664285156</izz>
+          </inertia>
+        </inertial>
+        <visual name="v0">
+          <pose rotation_format="quat_xyzw">0 0 0 0.999999998927 0 0 4.63267999503e-05</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/hip_0.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>.9 .95 .95 1</diffuse>
+            <ambient>.9 .95 .95 1</ambient>
+          </material>
+        </visual>
+        <visual name="v1">
+          <pose rotation_format="quat_xyzw">0 0 0 0.999999998927 0 0 4.63267999503e-05</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/hip_1.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.671705 0.692426 0.774270 1</diffuse>
+            <ambient>0.671705 0.692426 0.774270 1</ambient>
+          </material>
+        </visual>
+        <collision name="c2">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0 -0.08 0 0.707106781187 0 0 0.707106781187</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.046</radius>
+              <length>0.04</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="FR_hip_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>FR_hip</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-1.0472</lower>
+            <upper>1.0472</upper>
+            <effort>23.7</effort>
+          </limit>
+          <dynamics>
+            <damping>0.1</damping>
+            <friction>0.2</friction>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="FR_thigh">
+        <pose relative_to="FR_hip">0 -0.0955 0 0 0.9 0</pose>
+        <inertial>
+          <pose>-0.00374 0.0223 -0.0327 0 0 0</pose>
+          <mass>1.152</mass>
+          <inertia>
+            <ixx>0.008340003381089965</ixx>
+            <ixy>-8.719995117917659e-05</ixy>
+            <ixz>-0.0002890007165841477</ixz>
+            <iyy>0.010800003393104015</iyy>
+            <iyz>-0.0008080003950198986</iyz>
+            <izz>0.003530000225806019</izz>
+          </inertia>
+        </inertial>
+        <visual name="v0">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/thigh_mirror_0.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>.9 .95 .95 1</diffuse>
+            <ambient>.9 .95 .95 1</ambient>
+          </material>
+        </visual>
+        <visual name="v1">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/thigh_mirror_1.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.671705 0.692426 0.774270 1</diffuse>
+            <ambient>0.671705 0.692426 0.774270 1</ambient>
+          </material>
+        </visual>
+        <collision name="c2">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0 0 -0.1065 0 0.707106781187 0 0.707106781187</pose>
+          <geometry>
+            <box>
+              <size>0.213 0.0245 0.034</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="FR_thigh_joint" type="revolute">
+        <parent>FR_hip</parent>
+        <child>FR_thigh</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-2.4708</lower>
+            <upper>2.5907</upper>
+            <effort>23.7</effort>
+          </limit>
+          <dynamics>
+            <damping>0.1</damping>
+            <friction>0.2</friction>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="FR_calf">
+        <pose relative_to="FR_thigh">0 0 -0.213 0 -1.8 0</pose>
+        <inertial>
+          <pose>0.00629595 0.000622121 -0.141417 0 0 0</pose>
+          <mass>0.241352</mass>
+          <inertia>
+            <ixx>0.006463537488902655</ixx>
+            <ixy>-2.1754499065181154e-07</ixy>
+            <ixz>5.966814216748571e-06</ixz>
+            <iyy>0.01148999288168115</iyy>
+            <iyz>-1.2247868798511445e-05</iyz>
+            <izz>0.005053269329416195</izz>
+          </inertia>
+        </inertial>
+        <visual name="v0">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/calf_mirror_0.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.671705 0.692426 0.774270 1</diffuse>
+            <ambient>0.671705 0.692426 0.774270 1</ambient>
+          </material>
+        </visual>
+        <visual name="v1">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/calf_mirror_1.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0 0 0 1</diffuse>
+            <ambient>0 0 0 1</ambient>
+          </material>
+        </visual>
+        <collision name="c2">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0.01 0 -0.06 0 -0.0998334165838 0 0.995004165284</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.013</radius>
+              <length>0.12</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="c3">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0.02 0 -0.148 0 0.0249973879094 0 0.999687516476</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.011</radius>
+              <length>0.065</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="v4">
+          <pose rotation_format="quat_xyzw">0 0 -0.213 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/foot.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0 0 0 1</diffuse>
+            <ambient>0 0 0 1</ambient>
+          </material>
+        </visual>
+        <collision name="FR_foot">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">-0.002 0 -0.213 0 0 0 1</pose>
+          <geometry>
+            <sphere>
+              <radius>0.022</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="FR_calf_joint" type="revolute">
+        <parent>FR_thigh</parent>
+        <child>FR_calf</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-0.9227000000000001</lower>
+            <upper>0.9622400000000001</upper>
+            <effort>45.43</effort>
+          </limit>
+          <dynamics>
+            <damping>0.1</damping>
+            <friction>0.2</friction>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="RL_hip">
+        <pose relative_to="base_link">-0.1934 0.0465 0 0 0.0 0</pose>
+        <inertial>
+          <pose>0.0054 0.00194 -0.000105 0 0 0</pose>
+          <mass>0.678</mass>
+          <inertia>
+            <ixx>0.005479999841864893</ixx>
+            <ixy>3.010076696262995e-06</ixy>
+            <ixz>-1.109948638849067e-06</ixz>
+            <iyy>0.0033840004917065924</iyy>
+            <iyz>-1.420033781924968e-06</iyz>
+            <izz>0.0030959996664285156</izz>
+          </inertia>
+        </inertial>
+        <visual name="v0">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0.999999998927 0 4.63267999503e-05</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/hip_0.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>.9 .95 .95 1</diffuse>
+            <ambient>.9 .95 .95 1</ambient>
+          </material>
+        </visual>
+        <visual name="v1">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0.999999998927 0 4.63267999503e-05</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/hip_1.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.671705 0.692426 0.774270 1</diffuse>
+            <ambient>0.671705 0.692426 0.774270 1</ambient>
+          </material>
+        </visual>
+        <collision name="c2">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0 0.08 0 0.707106781187 0 0 0.707106781187</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.046</radius>
+              <length>0.04</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="RL_hip_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>RL_hip</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-1.0472</lower>
+            <upper>1.0472</upper>
+            <effort>23.7</effort>
+          </limit>
+          <dynamics>
+            <damping>0.1</damping>
+            <friction>0.2</friction>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="RL_thigh">
+        <pose relative_to="RL_hip">0 0.0955 0 0 0.9 0</pose>
+        <inertial>
+          <pose>-0.00374 -0.0223 -0.0327 0 0 0</pose>
+          <mass>1.152</mass>
+          <inertia>
+            <ixx>0.008340003381089965</ixx>
+            <ixy>8.719995117917732e-05</ixy>
+            <ixz>-0.0002890007165841476</ixz>
+            <iyy>0.010800003393104015</iyy>
+            <iyz>0.0008080003950198985</iyz>
+            <izz>0.003530000225806019</izz>
+          </inertia>
+        </inertial>
+        <visual name="v0">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/thigh_0.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>.9 .95 .95 1</diffuse>
+            <ambient>.9 .95 .95 1</ambient>
+          </material>
+        </visual>
+        <visual name="v1">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/thigh_1.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.671705 0.692426 0.774270 1</diffuse>
+            <ambient>0.671705 0.692426 0.774270 1</ambient>
+          </material>
+        </visual>
+        <collision name="c2">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0 0 -0.1065 0 0.707106781187 0 0.707106781187</pose>
+          <geometry>
+            <box>
+              <size>0.213 0.0245 0.034</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="RL_thigh_joint" type="revolute">
+        <parent>RL_hip</parent>
+        <child>RL_thigh</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1.4236</lower>
+            <upper>3.6378999999999997</upper>
+            <effort>23.7</effort>
+          </limit>
+          <dynamics>
+            <damping>0.1</damping>
+            <friction>0.2</friction>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="RL_calf">
+        <pose relative_to="RL_thigh">0 0 -0.213 0 -1.8 0</pose>
+        <inertial>
+          <pose>0.00629595 -0.000622121 -0.141417 0 0 0</pose>
+          <mass>0.241352</mass>
+          <inertia>
+            <ixx>0.006463537488902655</ixx>
+            <ixy>2.1754499065181154e-07</ixy>
+            <ixz>5.966814216748571e-06</ixz>
+            <iyy>0.01148999288168115</iyy>
+            <iyz>1.2247868798511445e-05</iyz>
+            <izz>0.005053269329416195</izz>
+          </inertia>
+        </inertial>
+        <visual name="v0">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/calf_0.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.671705 0.692426 0.774270 1</diffuse>
+            <ambient>0.671705 0.692426 0.774270 1</ambient>
+          </material>
+        </visual>
+        <visual name="v1">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/calf_1.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0 0 0 1</diffuse>
+            <ambient>0 0 0 1</ambient>
+          </material>
+        </visual>
+        <collision name="c2">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0.01 0 -0.06 0 -0.0998334165838 0 0.995004165284</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.013</radius>
+              <length>0.12</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="c3">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0.02 0 -0.148 0 0.0249973879094 0 0.999687516476</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.011</radius>
+              <length>0.065</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="v4">
+          <pose rotation_format="quat_xyzw">0 0 -0.213 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/foot.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0 0 0 1</diffuse>
+            <ambient>0 0 0 1</ambient>
+          </material>
+        </visual>
+        <collision name="RL_foot">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">-0.002 0 -0.213 0 0 0 1</pose>
+          <geometry>
+            <sphere>
+              <radius>0.022</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="RL_calf_joint" type="revolute">
+        <parent>RL_thigh</parent>
+        <child>RL_calf</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-0.9227000000000001</lower>
+            <upper>0.9622400000000001</upper>
+            <effort>45.43</effort>
+          </limit>
+          <dynamics>
+            <damping>0.1</damping>
+            <friction>0.2</friction>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="RR_hip">
+        <pose relative_to="base_link">-0.1934 -0.0465 0 0 0.0 0</pose>
+        <inertial>
+          <pose>0.0054 -0.00194 -0.000105 0 0 0</pose>
+          <mass>0.678</mass>
+          <inertia>
+            <ixx>0.005479999841864893</ixx>
+            <ixy>-3.0100766962630198e-06</ixy>
+            <ixz>-1.109948638849067e-06</ixz>
+            <iyy>0.0033840004917065924</iyy>
+            <iyz>1.420033781924968e-06</iyz>
+            <izz>0.0030959996664285156</izz>
+          </inertia>
+        </inertial>
+        <visual name="v0">
+          <pose rotation_format="quat_xyzw">0 0 0 -4.63267999006e-05 -4.63267999006e-05 0.999999997854 -2.14616999539e-09</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/hip_0.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>.9 .95 .95 1</diffuse>
+            <ambient>.9 .95 .95 1</ambient>
+          </material>
+        </visual>
+        <visual name="v1">
+          <pose rotation_format="quat_xyzw">0 0 0 -4.63267999006e-05 -4.63267999006e-05 0.999999997854 -2.14616999539e-09</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/hip_1.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.671705 0.692426 0.774270 1</diffuse>
+            <ambient>0.671705 0.692426 0.774270 1</ambient>
+          </material>
+        </visual>
+        <collision name="c2">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0 -0.08 0 0.707106781187 0 0 0.707106781187</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.046</radius>
+              <length>0.04</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="RR_hip_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>RR_hip</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-1.0472</lower>
+            <upper>1.0472</upper>
+            <effort>23.7</effort>
+          </limit>
+          <dynamics>
+            <damping>0.1</damping>
+            <friction>0.2</friction>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="RR_thigh">
+        <pose relative_to="RR_hip">0 -0.0955 0 0 0.9 0</pose>
+        <inertial>
+          <pose>-0.00374 0.0223 -0.0327 0 0 0</pose>
+          <mass>1.152</mass>
+          <inertia>
+            <ixx>0.008340003381089965</ixx>
+            <ixy>-8.719995117917659e-05</ixy>
+            <ixz>-0.0002890007165841477</ixz>
+            <iyy>0.010800003393104015</iyy>
+            <iyz>-0.0008080003950198986</iyz>
+            <izz>0.003530000225806019</izz>
+          </inertia>
+        </inertial>
+        <visual name="v0">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/thigh_mirror_0.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>.9 .95 .95 1</diffuse>
+            <ambient>.9 .95 .95 1</ambient>
+          </material>
+        </visual>
+        <visual name="v1">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/thigh_mirror_1.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.671705 0.692426 0.774270 1</diffuse>
+            <ambient>0.671705 0.692426 0.774270 1</ambient>
+          </material>
+        </visual>
+        <collision name="c2">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0 0 -0.1065 0 0.707106781187 0 0.707106781187</pose>
+          <geometry>
+            <box>
+              <size>0.213 0.0245 0.034</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="RR_thigh_joint" type="revolute">
+        <parent>RR_hip</parent>
+        <child>RR_thigh</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1.4236</lower>
+            <upper>3.6378999999999997</upper>
+            <effort>23.7</effort>
+          </limit>
+          <dynamics>
+            <damping>0.1</damping>
+            <friction>0.2</friction>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="RR_calf">
+        <pose relative_to="RR_thigh">0 0 -0.213 0 -1.8 0</pose>
+        <inertial>
+          <pose>0.00629595 0.000622121 -0.141417 0 0 0</pose>
+          <mass>0.241352</mass>
+          <inertia>
+            <ixx>0.006463537488902655</ixx>
+            <ixy>-2.1754499065181154e-07</ixy>
+            <ixz>5.966814216748571e-06</ixz>
+            <iyy>0.01148999288168115</iyy>
+            <iyz>-1.2247868798511445e-05</iyz>
+            <izz>0.005053269329416195</izz>
+          </inertia>
+        </inertial>
+        <visual name="v0">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/calf_mirror_0.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0.671705 0.692426 0.774270 1</diffuse>
+            <ambient>0.671705 0.692426 0.774270 1</ambient>
+          </material>
+        </visual>
+        <visual name="v1">
+          <pose rotation_format="quat_xyzw">0 0 0 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/calf_mirror_1.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0 0 0 1</diffuse>
+            <ambient>0 0 0 1</ambient>
+          </material>
+        </visual>
+        <collision name="c2">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0.01 0 -0.06 0 -0.0998334165838 0 0.995004165284</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.013</radius>
+              <length>0.12</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="c3">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">0.02 0 -0.148 0 0.0249973879094 0 0.999687516476</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.011</radius>
+              <length>0.065</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="v4">
+          <pose rotation_format="quat_xyzw">0 0 -0.213 0 0 0 1</pose>
+          <geometry>
+            <mesh>
+              <uri>model://go2_route_gz/meshes/foot.obj</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>0 0 0 1</diffuse>
+            <ambient>0 0 0 1</ambient>
+          </material>
+        </visual>
+        <collision name="RR_foot">
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.65</mu>
+                <mu2>0.65</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <pose rotation_format="quat_xyzw">-0.002 0 -0.213 0 0 0 1</pose>
+          <geometry>
+            <sphere>
+              <radius>0.022</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="RR_calf_joint" type="revolute">
+        <parent>RR_thigh</parent>
+        <child>RR_calf</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-0.9227000000000001</lower>
+            <upper>0.9622400000000001</upper>
+            <effort>45.43</effort>
+          </limit>
+          <dynamics>
+            <damping>0.1</damping>
+            <friction>0.2</friction>
+          </dynamics>
+        </axis>
+      </joint>
+      <plugin filename="libgo2_native.so" name="go2::Native" />
+    </model>
+  </world>
+</sdf>

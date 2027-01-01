@@ -1,0 +1,32 @@
+schema_version: 1
+status: flat_gym_environment
+robot_config: configs/robot.yaml
+task_config: configs/tasks/flat_locomotion.yaml
+scene: assets/robots/go2/scene_flat.xml
+physics:
+  timestep_seconds: 0.002
+  substeps_per_action: 10  # 50 Hz policy; PD is updated at 500 Hz.
+episode:
+  max_duration_seconds: 20.0
+  initial_base_height_m: 0.30
+  reset_noise:
+    position_xy_m: 0.05
+    yaw_rad: 0.10
+    joint_position_rad: 0.02
+    joint_velocity_rad_s: 0.05
+observations:
+  angular_velocity: true
+  projected_gravity: true
+  joint_position_offsets: true
+  joint_velocities: true
+  velocity_commands: true
+  previous_action: true
+  scales:
+    angular_velocity: 0.25
+    joint_position_offsets: 1.0
+    joint_velocities: 0.05
+    velocity_commands: [2.0, 2.0, 0.25]
+  clip: 100.0
+render:
+  width: 640
+  height: 480

@@ -1,0 +1,51 @@
+schema_version: 1
+task: exp009_route
+initial_checkpoint: weights/mixed
+total_timesteps: 3000000
+checkpoint_interval: 200000
+parallel_environments: 8
+episode_seconds: 120
+phase_steps: 1000000
+# Probabilities on reset for full course, ramp approach, stair approach
+starts:
+  - [0.5, 0.25, 0.25]
+  - [0.75, 0.125, 0.125]
+  - [1.0, 0.0, 0.0]
+route:
+  approach: 2.0
+  landing: 1.2
+  platform: 2.0
+  hold_seconds: 1.0
+  max_stand_speed: 0.12
+  step_level: 3
+  speeds: [0.30, 0.25, 0.25, 0.20, 0.0]
+  trot: [0.5, 0.1, 0.3, 0.05, 0.0]
+  clearance: [0.3, 0.5, 0.3, 1.0, 0.0]
+  milestones: [5, 20, 5, 30]
+  ramp_gain: 40.0
+  finish: 100.0
+weights:
+  linear_velocity_tracking: 3.0
+  body_height: 0.3
+  upright: 0.3
+  termination_penalty: -10.0
+stairs:
+  forward_progress: 5.0
+  lateral_error: -4.0
+  heading_error: -5.0
+  outside_lane: -10.0
+  stalled: -2.0
+  summit: 0.0
+ppo:
+  device: cpu
+  learning_rate: 0.00005
+  n_steps: 1024
+  batch_size: 256
+  n_epochs: 5
+  gamma: 0.999
+  gae_lambda: 0.97
+  clip_range: 0.15
+  ent_coef: 0.005
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  target_kl: 0.015

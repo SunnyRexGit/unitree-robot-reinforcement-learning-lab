@@ -1,0 +1,68 @@
+schema_version: 1
+task: exp007_stairs
+action_scale: 0.25
+initial_checkpoint: weights/slope
+seed: 42
+total_timesteps: 2000000
+checkpoint_interval: 40000
+parallel_environments: 4
+network: [128, 128]
+episode_seconds: 60
+levels:
+  - {rise: 0.03, steps: 3}
+  - {rise: 0.05, steps: 5}
+  - {rise: 0.07, steps: 8}
+  - {rise: 0.10, steps: 24}
+ppo:
+  device: cpu
+  learning_rate: 0.0001
+  n_steps: 1024
+  batch_size: 256
+  n_epochs: 5
+  gamma: 0.995
+  gae_lambda: 0.95
+  clip_range: 0.15
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  target_kl: 0.015
+trot:
+  command: [0.2, 0.0, 0.0]
+  frequency: 2.0
+  clearance_m: 0.06
+  clearance_sigma_m: 0.035
+  linear_tracking_variance: 0.025
+  weights:
+    linear_velocity_tracking: 1.5
+    yaw_rate_tracking: 0.2
+    upright: 0.2
+    body_height: 0.3
+    torque_penalty: -0.02
+    action_rate_penalty: -0.05
+    angular_velocity_penalty: -0.04
+    vertical_velocity_penalty: -0.01
+    joint_velocity_penalty: -0.001
+    termination_penalty: -5.0
+    trot: 0.05
+    clearance: 1.0
+    slip: -1.0
+stairs:
+  height_gain: 35.0
+  forward_progress: 2.0
+  lateral_error: -2.0
+  heading_error: -3.0
+  summit: 50.0
+  outside_lane: -5.0
+  timeout: -2.0
+  front_step: 1.0
+  # Per hind foot and tread, paid only on new progress
+  rear_unload: 0.15
+  rear_lift: 0.8
+  rear_advance: 0.4
+  rear_cross: 0.8
+  rear_step: 1.5
+  stable_samples: 3
+  stall_seconds: 5.0
+  completed_step: 2.0
+  riser_hit: -0.2
+  stalled: -1.0

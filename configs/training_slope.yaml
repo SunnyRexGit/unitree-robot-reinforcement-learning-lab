@@ -1,0 +1,53 @@
+schema_version: 1
+task: exp004_centerline_slope
+# Expand both 47-input networks with signed world Y and yaw relative to +X.
+initial_checkpoint: weights/flat
+seed: 42
+total_timesteps: 2000000
+checkpoint_interval: 40000
+parallel_environments: 4
+network: [128, 128]
+ppo:
+  device: cpu
+  learning_rate: 0.0001
+  n_steps: 512
+  batch_size: 256
+  n_epochs: 5
+  gamma: 0.995
+  gae_lambda: 0.95
+  clip_range: 0.15
+  ent_coef: 0.005
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  target_kl: 0.015
+trot:
+  command: [0.3, 0.0, 0.0]
+  frequency: 2.0
+  clearance_m: 0.05
+  clearance_sigma_m: 0.025
+  linear_tracking_variance: 0.04
+  weights:
+    linear_velocity_tracking: 3.0
+    yaw_rate_tracking: 0.2
+    upright: 0.2
+    body_height: 0.3
+    torque_penalty: -0.02
+    action_rate_penalty: -0.05
+    angular_velocity_penalty: -0.04
+    vertical_velocity_penalty: -0.02
+    joint_velocity_penalty: -0.001
+    termination_penalty: -3.0
+    trot: 0.15
+    clearance: 0.3
+    slip: -0.8
+slope:
+  # Signed distance and new terrain elevation are already step increments.
+  height_gain: 30.0       # per metre above previous supported high point
+  forward_progress: 1.5   # per metre of signed world X displacement
+  # Rate penalties integrated over the control timestep.
+  lateral_error: -2.0     # squared displacement from the centre line
+  heading_error: -3.0     # 1 - cos(yaw)
+  # One-off events
+  summit: 30.0
+  outside_lane: -3.0
+  timeout: -2.0
